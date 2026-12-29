@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Avance Modelador BIM - Interhaus</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#F4F5F7;--surface:#FFF;--surface-2:#F8F9FA;--ink:#333;--muted:#6B7280;--line:#E5E7EB;--grid:#F3F4F6;--accent:#58595B;--accent-soft:#F3F4F6;--brand:#E37222;--brand-soft:#FDF0E7;--warn:#D97706;--warn-ink:#92400E;--warn-soft:#FEF3C7;--pdf-bg:#FFEDD5;--pdf-ink:#9A3412;--xls-bg:#DCFCE7;--xls-ink:#166534;--cad-bg:#E0E7FF;--cad-ink:#3730A3;--f-display:'Barlow Semi Condensed',sans-serif;--f-body:'Public Sans',sans-serif;--f-mono:'IBM Plex Mono',monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--surface:#1E1E1E;--surface-2:#2D2D2D;--ink:#E5E7EB;--muted:#9CA3AF;--line:#374151;--grid:#374151;--accent:#9CA3AF;--accent-soft:#374151;--brand:#F59E0B;--brand-soft:#451A03;--warn:#F59E0B;--warn-ink:#FCD34D;--warn-soft:#78350F;--pdf-bg:#7C2D12;--pdf-ink:#FDBA74;--xls-bg:#064E3B;--xls-ink:#6EE7B7;--cad-bg:#312E81;--cad-ink:#A5B4FC;color-scheme:dark}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;padding:16px 0 40px;margin:0}
+h1,h2,p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px;display:flex;flex-direction:column;gap:20px}
+a{color:var(--ink);text-decoration:none}
+.top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.header-left{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.logo-fallback{font-family:var(--f-display);font-size:26px;font-weight:700;color:var(--brand);letter-spacing:-0.5px}
+.eyebrow{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:600;font-size:28px;line-height:1.1;margin-top:4px;color:var(--accent)}
+.meta{color:var(--muted);margin-top:4px;font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border:1px solid var(--accent);border-radius:6px;color:var(--accent);font-weight:600;text-decoration:none;font-size:14px;cursor:pointer;width:100%}
+.btn:hover{background:var(--accent-soft)}
+.btn-ppt{border-color:var(--brand);color:var(--brand)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.stat{padding:16px;display:flex;flex-direction:column;gap:6px;border-left:1px solid var(--line);border-top:1px solid var(--line)}
+.stat:nth-child(-n+2){border-top:0}
+.stat:nth-child(odd){border-left:0}
+.stat .n{font-family:var(--f-display);font-weight:600;font-size:32px;line-height:1}
+.stat .l{color:var(--muted);font-size:12px;font-weight:500}
+.stat.warn .n{color:var(--warn-ink)}
+.stat.ok .n{color:var(--brand)}
+.track{height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:4px}
+.track i{display:block;height:100%;background:var(--brand)}
+.phead{display:flex;flex-direction:column;gap:12px;padding:16px;border-bottom:1px solid var(--line)}
+h2{font-family:var(--f-display);font-weight:600;font-size:22px;color:var(--accent)}
+.phead .sub{font-family:var(--f-mono);font-size:12px;color:var(--muted);margin-top:2px}
+.filters-container{display:flex;flex-direction:column;gap:10px}
+.fgrow{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.flabel{font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);flex:0 0 58px}
+.filter-group{display:flex;gap:6px;flex-wrap:wrap;flex:1 1 auto}
+.filter-btn{background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;color:var(--ink);cursor:pointer;flex:0 0 auto;white-space:nowrap;text-align:center;line-height:1.5}
+.filter-btn.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;padding:10px 16px;font-size:11px;color:var(--muted);border-bottom:1px solid var(--line);background:var(--surface)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:12px;height:8px;border-radius:2px}
+.sw.good{background:var(--brand)}
+.sw.warn{background:var(--warn)}
+.sw.cut{height:0;width:12px;border-top:2px dashed var(--brand);border-radius:0}
+.row{display:flex;flex-direction:column;gap:8px;padding:16px;border-top:1px solid var(--line)}
+.row:hover{background:var(--surface-2)}
+.head{display:none}
+.c-date{display:flex;justify-content:space-between;align-items:center}
+.c-date .d{font-family:var(--f-mono);font-size:13px;font-weight:600}
+.c-date .w{font-size:12px;color:var(--muted)}
+.c-proj{display:flex;gap:8px;align-items:center;font-size:12px}
+.c-proj .tag{background:var(--accent-soft);color:var(--accent);font-family:var(--f-mono);font-size:11px;font-weight:600;padding:3px 6px;border-radius:4px;border:1px solid var(--line)}
+.c-act .t{font-weight:600;line-height:1.3;font-size:14px}
+.c-act .n{font-size:12px;color:var(--muted);margin-top:4px}
+.c-act .n.pend{color:var(--warn-ink)}
+.row.miss .t{font-style:italic;font-weight:400;color:var(--warn-ink)}
+.chip{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:4px;background:var(--warn-soft);color:var(--warn-ink);font-size:10px;font-weight:600;white-space:nowrap}
+.c-tl{display:none}
+.c-pct{display:flex;align-items:center;gap:8px;margin-top:4px}
+.mini{width:40px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.mini i{display:block;height:100%;background:var(--brand)}
+.pct{font-family:var(--f-mono);font-size:12px;font-weight:600;color:var(--brand)}
+.file{display:flex;align-items:flex-start;gap:6px;margin-top:4px}
+.file .tag{font-family:var(--f-mono);font-size:10px;font-weight:600;padding:2px 5px;border-radius:4px}
+.tag.pdf{background:var(--pdf-bg);color:var(--pdf-ink)}
+.tag.xls{background:var(--xls-bg);color:var(--xls-ink)}
+.tag.cad{background:var(--cad-bg);color:var(--cad-ink)}
+.file a{font-weight:500;font-size:13px;color:var(--ink);text-decoration:underline}
+.nofile{color:var(--muted);font-size:12px}
+.pend-grid{display:flex;flex-direction:column}
+.pitem{padding:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.pitem:first-child{border-top:0}
+.pitem .k{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;color:var(--warn-ink);font-weight:600}
+.pitem p{color:var(--ink);font-size:13px;line-height:1.4}
+.foot{color:var(--muted);font-size:11px;text-align:center;margin-top:8px}
+@media (min-width: 768px) {
+  body{padding:32px 0 48px}
+  .wrap{padding:0 24px}
+  .header-left{flex-direction:row;align-items:center;gap:16px}
+  h1{font-size:36px}
+  .btn{width:auto}
+  .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .stat{border-top:0!important;border-left:1px solid var(--line)!important;padding:20px 24px}
+  .stat:first-child{border-left:0!important}
+  .phead{flex-direction:row;justify-content:space-between;align-items:center}
+  .filters-container{gap:8px}
+  .row{display:grid;grid-template-columns:90px 90px minmax(0,1fr) minmax(0,1fr) 70px 160px;column-gap:16px;align-items:center;padding:12px 24px}
+  .head{display:grid;background:var(--surface-2);padding-block:12px}
+  .head .hd{font-family:var(--f-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .head .c-tl{display:block}
+  .c-date{display:block}
+  .c-proj{display:block}
+  .c-pct{margin-top:0}
+  .file{margin-top:0}
+  .c-tl{display:block;position:relative;align-self:stretch;margin-block:-12px}
+  .axis{height:40px}
+  .mo,.tk,.cutl{position:absolute;font-family:var(--f-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .mo{top:0}
+  .tk{bottom:0;transform:translateX(-50%);letter-spacing:0}
+  .cutl{top:0;right:0;color:var(--brand);font-weight:600}
+  .gl{position:absolute;top:0;bottom:0;width:1px;background:var(--grid)}
+  .gl.mon{background:var(--line)}
+  .gap{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,var(--grid) 0 4px,transparent 4px 8px)}
+  .cut{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed var(--brand)}
+  .bar{position:absolute;top:50%;height:12px;transform:translateY(-50%);border-radius:3px;background:var(--brand);min-width:6px}
+  .bar.warn{background:var(--warn)}
+  .pend-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pitem{border-top:0;border-left:1px solid var(--line)}
+  .pitem:first-child{border-left:0}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="header-left">
+      <div class="logo-fallback">Interhaus</div>
+      <div>
+        <p class="eyebrow">Planilla Tareas Modelador BIM</p>
+        <h1>Avance Modelador BIM</h1>
+        <p class="meta">Elaborado por Patricio Farías. Datos al 29/12/2026.</p>
+      </div>
+    </div>
+    <div class="header-actions" style="display:flex;gap:10px;flex-wrap:wrap;width:100%;">
+      <a class="btn" href="https://docs.google.com/spreadsheets/d/1pHBrbfhcg-Q_Y7arTF8D9EP-VORQ4lNCKxK0sjS99Es/edit?gid=0#gid=0" target="_blank">Abrir planilla</a>
+      <a class="btn btn-ppt" href="https://docs.google.com/presentation/d/1GgNzpgNSCEoj69pT2hLVtaFHF9Vcemh_/edit?slide=id.p5#slide=id.p5" target="_blank">Ver Presentación</a>
+    </div>
+  </header>
+
+  <section class="panel stats" id="stats"></section>
+
+  <section class="panel">
+    <div class="phead">
+      <div>
+        <h2>Cronograma de actividades</h2>
+        <p class="sub" id="count"></p>
+      </div>
+      <div class="filters-container">
+        <div class="fgrow"><span class="flabel">Mes</span><div class="filter-group" id="filter-month-group">
+          <button class="filter-btn active" data-filter="month" data-value="all">Todos los meses</button>
+          <button class="filter-btn" data-filter="month" data-value="sep">Septiembre</button>
+          <button class="filter-btn" data-filter="month" data-value="oct">Octubre</button>
+          <button class="filter-btn" data-filter="month" data-value="nov">Noviembre</button>
+          <button class="filter-btn" data-filter="month" data-value="dic">Diciembre</button>
+        </div></div>
+        <div class="fgrow"><span class="flabel">Proyecto</span><div class="filter-group" id="filter-project-group">
+          <button class="filter-btn active" data-filter="project" data-value="all">Todos</button>
+          <button class="filter-btn" data-filter="project" data-value="Of Central">Of Central</button>
+          <button class="filter-btn" data-filter="project" data-value="OOCC">OOCC</button>
+          <button class="filter-btn" data-filter="project" data-value="Groovi">Groovi</button>
+          <button class="filter-btn" data-filter="project" data-value="Licitación">Licitación</button>
+          <button class="filter-btn" data-filter="project" data-value="Neofloor">Neofloor</button>
+          <button class="filter-btn" data-filter="project" data-value="Saesa">Saesa</button>
+          <button class="filter-btn" data-filter="project" data-value="Hithium">Hithium</button>
+          <button class="filter-btn" data-filter="project" data-value="Roca">Roca</button>
+          <button class="filter-btn" data-filter="project" data-value="UDD">UDD</button>
+          <button class="filter-btn" data-filter="project" data-value="C Alemana">C Alemana</button>
+          <button class="filter-btn" data-filter="project" data-value="Pullman">Pullman</button>
+          <button class="filter-btn" data-filter="project" data-value="G Group">G Group</button>
+          <button class="filter-btn" data-filter="project" data-value="Stantec">Stantec</button>
+          <button class="filter-btn" data-filter="project" data-value="Tenpo">Tenpo</button>
+        </div></div>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i class="sw good"></i>Completada</span>
+      <span><i class="sw warn"></i>Pendiente</span>
+      <span><i class="sw cut"></i>Corte 29 dic</span>
+    </div>
+    <div class="row head">
+      <div class="hd">Fecha</div>
+      <div class="hd">Proyecto</div>
+      <div class="hd">Actividad</div>
+      <div class="c-tl axis" id="axis"></div>
+      <div class="hd">Cumpl.</div>
+      <div class="hd">Archivo</div>
+    </div>
+    <div class="rows" id="rows"></div>
+  </section>
+
+  <section class="panel">
+    <div class="phead"><h2>Por completar</h2></div>
+    <div class="pend-grid">
+      <div class="pitem"><span class="k">Estado no mide avance</span><p>La columna Estado del Cronograma es =Fecha fin/Fecha inicio, así que da 100% en toda tarea registrada. El cumplimiento de arriba hay que leerlo como "actividades registradas y cerradas".</p></div>
+      <div class="pitem"><span class="k">Fila 46 con fechas invertidas</span><p>Cubicación y valorización Pullman: inicio 09-12-2026 y fin 10-11-2026. Es la única que queda bajo 100%.</p></div>
+      <div class="pitem"><span class="k">3 archivos sin enlace</span><p>2282-STANTEC 17° detalle OOCC cabinas, Boceto lámina 201 estructura cabinas v2 y Desarrollo de Procesos Constructivos: están nombrados en Notas pero sin URL.</p></div>
+      <div class="pitem"><span class="k">Semanas sin numerar</span><p>Desde la fila 37 la columna Semana viene vacía; acá se calcula desde la fecha de inicio.</p></div>
+    </div>
+  </section>
+
+  <p class="foot">Fuente: pestaña Cronograma de la planilla Tareas Modelador BIM · 52 actividades, 2 sep – 29 dic 2026.</p>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var START = Date.UTC(2026, 8, 2), DAY = 86400000, DAYS = 121;
+  var ML = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+
+  // AQUÍ ESTÁN LOS ENLACES REALES EXTRAÍDOS DE TU EXCEL
+  var F = {
+  "110": {
+    "k": "pdf",
+    "tag": "PDF",
+    "label": "110.pdf",
+    "url": "https://drive.google.com/file/d/12W9X37__ryqq4td8KkjM0y2-Y-NXtWE7/view"
+  },
+  "116": {
+    "k": "pdf",
+    "tag": "PDF",
+    "label": "116.pdf",
+    "url": "https://drive.google.com/file/d/1coxQo2_sDzXT5iYcc0TvfZXwPl8EBG5u/view"
+  },
+  "fichas_historicas_interhaus_": {
+    "k": "cad",
+    "tag": "CAD",
+    "label": "FICHAS HISTORICAS INTERHAUS EN CAD",
+    "url": "https://drive.google.com/drive/folders/1qnX2gSGb_c-enrXWjCj3TS2r2_WxvEGV"
+  },
+  "cubicacion": {
+    "k": "pdf",
+    "tag": "PDF",
+    "label": "Cubicación",
+    "url": "https://docs.google.com/spreadsheets/d/1FzlZrcEPPFkeOu0BgoB5bgd1qsFxcUi039kM93ryLVg/edit?gid=0#gid=0"
+  },
+  "oocc_tabiqueria_1_5_0_ground": {
+    "k": "pdf",
+    "tag": "PDF",
+    "label": "OOCC Tabiqueria 1_5  _ 0. Groun...",
+    "url": "https://drive.google.com/file/d/1NjFSYewaKAyDEBTjBlmBwGZtmgLcl6vY/view"
+  },
+  "con_p12_110_planta_trazado_d": {
+    "k": "pdf",
+    "tag": "PDF",
+    "label": "CON - P12 - 110 Planta Trazado ...",
+    "url": "https://drive.google.com/file/d/1cA0LRFjLOM4TKOd7tIQYz30q9-mD70BH/view"
+  },
+  "112_planta_de_cielos_cenefas": {
+    "k": "pdf",
+    "tag": "PDF",
+    "label": "112 Planta de Cielos & Cenefas ...",
+    "url": "https://drive.google.com/file/d/1Lt6a9aYBwEfcjbGSYTq1jdrFgTm5bnBg/view"
+  },
+  "oocc_cenefa_r_1370": {
+    "k": "pdf",
+    "tag": "PDF",
+    "label": "OOCC Cenefa r 1370.pdf",
+    "url": "https://drive.google.com/file/d/11enyPBKVy47muHRTo21mt1FKmiSMvH1x/view"
+  },
+  "a_01_bofa_chile_piso_tecnico": {
+    "k": "pdf",
+    "tag": "PDF",
+    "label": "A.01 BOFA CHILE PISO TECNICO.pdf",
+    "url": "https://drive.google.com/file/d/1ecBcl7T1MLWQ2a2gWKGgcXRilTeX5_Bg/view"
+  },
+  "grupo_roca_cenefa": {
+    "k": "pdf",
+    "tag": "PDF",
+    "label": "Grupo roca cenefa",
+    "url": "https://docs.google.com/spreadsheets/d/1QgJNOuBwavlgIICYLJQzvhpIo39D0B8B/edit?gid=1276258144#gid=1276258144"
+  },
+  "2259_groovy_tech_cnf_l_circu": {
+    "k": "pdf",
+    "tag": "PDF",
+    "label": "2259-GROOVY TECH-CNF-L Circular...",
+    "url": "https://drive.google.com/file/d/1nfFaR0HA_6G1-PahmyFW75bHwFnWfh10/view"
+  },
+  "con_p12_113_planta_prefabric": {
+    "k": "cad",
+    "tag": "CAD",
+    "label": "CON - P12 - 113 Planta Prefabri...",
+    "url": "https://drive.google.com/file/d/1GbOMpmrin66Soeq-f_W5rmJBR-s9-YZb/view"
+  },
+  "con_p12_117_planta_de_trazad": {
+    "k": "pdf",
+    "tag": "PDF",
+    "label": "CON - P12 - 117 Planta de Traza...",
+    "url": "https://drive.google.com/file/d/1iN_7BobCLim4LZMRDRGK1y6CCUA9mm4L/view"
+  },
+  "tabique_steel_frame_en_archi": {
+    "k": "cad",
+    "tag": "CAD",
+    "label": "Tabique steel frame en Archicad...",
+    "url": "https://drive.google.com/file/d/1eDaLmbt8_N4tlYIeVuckf8KS6qqP-X1R/view?usp=drive_link"
+  },
+  "2259_groovy_tech_con_puerta_": {
+    "k": "pdf",
+    "tag": "PDF",
+    "label": "2259-GROOVY TECH-CON Puerta Cor...",
+    "url": "https://drive.google.com/file/d/1jOVKSEz73cRwp5AzfnFjJaQef43k8k-k/view?usp=drive_link"
+  },
+  "propuesta_tabiques_cenefas_p": {
+    "k": "xls",
+    "tag": "XLS",
+    "label": "Propuesta_Tabiques_Cenefas_Pref...",
+    "url": "https://docs.google.com/spreadsheets/d/1zPUEhMQ9TL2yL14_h02HELiBE0MBOWc8/edit?gid=177644643#gid=177644643"
+  },
+  "2238_saesa_con_a29_4006_ref_": {
+    "k": "pdf",
+    "tag": "PDF",
+    "label": "2238-SAESA-CON-A29-4006 REF 117...",
+    "url": "https://drive.google.com/file/d/1hIOXhQIvk0mRVABS44o4n7nUVb0KgX41/view?usp=drive_link"
+  },
+  "2282_stantec_17_detalle_oocc": {
+    "k": "pdf",
+    "tag": "PDF",
+    "label": "2282-STANTEC 17°-detalle OOCC c...",
+    "url": ""
+  },
+  "boceto_lamina_201_estructura": {
+    "k": "pdf",
+    "tag": "PDF",
+    "label": "Boceto_lamina_201_estructura_ca...",
+    "url": ""
+  },
+  "desarrollo_de_procesos_const": {
+    "k": "pdf",
+    "tag": "PDF",
+    "label": "DESARROLLO DE PROCESOS CONSTRUC...",
+    "url": ""
+  }
+};
+
+  var R = [
+  {
+    "s": "2026-09-02",
+    "e": "2026-09-02",
+    "w": "Sem. 1",
+    "m": "sep",
+    "proj": "Of Central",
+    "t": "Habilitacion de cuentas corporativas",
+    "pct": 100
+  },
+  {
+    "s": "2026-09-02",
+    "e": "2026-09-04",
+    "w": "Sem. 1",
+    "m": "sep",
+    "proj": "Of Central",
+    "t": "Inducción a dalux",
+    "pct": 100
+  },
+  {
+    "s": "2026-09-07",
+    "e": "2026-09-07",
+    "w": "Sem. 2",
+    "m": "sep",
+    "proj": "Of Central",
+    "t": "Protocolos de dalux OOCC, participacion en confección",
+    "pct": 100
+  },
+  {
+    "s": "2026-09-09",
+    "e": "2026-09-09",
+    "w": "Sem. 2",
+    "m": "sep",
+    "proj": "OOCC",
+    "t": "Planilla de cubicación Groovy tech",
+    "pct": 100,
+    "n": "Desarrolo de tabiques curvos"
+  },
+  {
+    "s": "2026-09-09",
+    "e": "2026-09-10",
+    "w": "Sem. 2",
+    "m": "sep",
+    "proj": "OOCC",
+    "t": "Induccion teamwork Archicad colaborativo",
+    "pct": 100
+  },
+  {
+    "s": "2026-09-11",
+    "e": "2026-09-11",
+    "w": "Sem. 2",
+    "m": "sep",
+    "proj": "Groovi",
+    "t": "Elaboración de detalles de OOCC en Groovy tech",
+    "pct": 100
+  },
+  {
+    "s": "2026-09-13",
+    "e": "2026-09-13",
+    "w": "Sem. 2",
+    "m": "sep",
+    "proj": "Groovi",
+    "t": "Lámina de trazado de tabiques     Lamina 110",
+    "pct": 100,
+    "f": "110"
+  },
+  {
+    "s": "2026-09-14",
+    "e": "2026-09-14",
+    "w": "Sem. 3",
+    "m": "sep",
+    "proj": "Groovi",
+    "t": "Lámina de trazado de cenefas      Lamina 116",
+    "pct": 100,
+    "f": "116"
+  },
+  {
+    "s": "2026-09-14",
+    "e": "2026-09-14",
+    "w": "Sem. 3",
+    "m": "sep",
+    "proj": "OOCC",
+    "t": "Detalles de oocc, base para template",
+    "pct": 100,
+    "f": "fichas_historicas_interhaus_"
+  },
+  {
+    "s": "2026-09-15",
+    "e": "2026-09-15",
+    "w": "Sem. 3",
+    "m": "sep",
+    "proj": "OOCC",
+    "t": "Cubicacion Tabiques Atempora V3",
+    "pct": 100,
+    "f": "cubicacion"
+  },
+  {
+    "s": "2026-09-16",
+    "e": "2026-09-16",
+    "w": "Sem. 3",
+    "m": "sep",
+    "proj": "OOCC",
+    "t": "Detalles Template Tabiques",
+    "pct": 100,
+    "f": "oocc_tabiqueria_1_5_0_ground"
+  },
+  {
+    "s": "2026-09-21",
+    "e": "2026-09-22",
+    "w": "Sem. 4",
+    "m": "sep",
+    "proj": "OOCC",
+    "t": "Detalle Template Cenefas",
+    "pct": 100
+  },
+  {
+    "s": "2026-09-23",
+    "e": "2026-09-25",
+    "w": "Sem. 4",
+    "m": "sep",
+    "proj": "Groovi",
+    "t": "Tabiques Groovi Tech",
+    "pct": 100,
+    "f": "con_p12_110_planta_trazado_d"
+  },
+  {
+    "s": "2026-09-28",
+    "e": "2026-09-30",
+    "w": "Sem. 5",
+    "m": "sep",
+    "proj": "Licitación",
+    "t": "Detalle Cenefa Grupo roca",
+    "pct": 100,
+    "f": "112_planta_de_cielos_cenefas"
+  },
+  {
+    "s": "2026-10-01",
+    "e": "2026-10-02",
+    "w": "Sem. 1",
+    "m": "oct",
+    "proj": "Groovi",
+    "t": "Cenefa Curva Groovi Tech Ø 9070 y 1370mm",
+    "pct": 100,
+    "f": "oocc_cenefa_r_1370"
+  },
+  {
+    "s": "2026-10-05",
+    "e": "2026-10-09",
+    "w": "Sem. 2",
+    "m": "oct",
+    "proj": "Neofloor",
+    "t": "Apoyo propuesta Neofllor",
+    "pct": 100,
+    "f": "a_01_bofa_chile_piso_tecnico"
+  },
+  {
+    "s": "2026-10-12",
+    "e": "2026-10-12",
+    "w": "Sem. 3",
+    "m": "oct",
+    "proj": "Licitación",
+    "t": "Cubicación Cenefa Grupo roca",
+    "pct": 100,
+    "f": "grupo_roca_cenefa"
+  },
+  {
+    "s": "2026-10-13",
+    "e": "2026-10-14",
+    "w": "Sem. 3",
+    "m": "oct",
+    "proj": "Groovi",
+    "t": "Groovy cenefa curva Ø 120 y 160 detalle prefabricado",
+    "pct": 100,
+    "f": "2259_groovy_tech_cnf_l_circu"
+  },
+  {
+    "s": "2026-10-15",
+    "e": "2026-10-16",
+    "w": "Sem. 3",
+    "m": "oct",
+    "proj": "Saesa",
+    "t": "Saesa tabiqueria y Cenefas",
+    "pct": 100,
+    "f": "con_p12_113_planta_prefabric"
+  },
+  {
+    "s": "2026-10-19",
+    "e": "2026-10-21",
+    "w": "Sem. 4",
+    "m": "oct",
+    "proj": "Saesa",
+    "t": "Saesa Prefabricados de Cenefas",
+    "pct": 100,
+    "f": "con_p12_117_planta_de_trazad"
+  },
+  {
+    "s": "2026-10-22",
+    "e": "2026-10-22",
+    "w": "Sem. 4",
+    "m": "oct",
+    "proj": "Saesa",
+    "t": "Saesa Cierre de tabiques",
+    "pct": 100
+  },
+  {
+    "s": "2026-10-23",
+    "e": "2026-10-23",
+    "w": "Sem. 4",
+    "m": "oct",
+    "proj": "OOCC",
+    "t": "Tabiques acero galvanizado Archicad V1",
+    "pct": 100
+  },
+  {
+    "s": "2026-10-26",
+    "e": "2026-10-27",
+    "w": "Sem. 5",
+    "m": "oct",
+    "proj": "Hithium",
+    "t": "Detalles OOCC Hithium Tabiquería",
+    "pct": 100
+  },
+  {
+    "s": "2026-10-28",
+    "e": "2026-10-30",
+    "w": "Sem. 5",
+    "m": "oct",
+    "proj": "Saesa",
+    "t": "Elaboración lamina de Cierre de tabique Saesa",
+    "pct": 100
+  },
+  {
+    "s": "2026-11-02",
+    "e": "2026-11-04",
+    "w": "Sem. 2",
+    "m": "nov",
+    "proj": "OOCC",
+    "t": "Generación de scrip Tabique parametrico T06",
+    "pct": 100
+  },
+  {
+    "s": "2026-11-05",
+    "e": "2026-11-05",
+    "w": "Sem. 2",
+    "m": "nov",
+    "proj": "Hithium",
+    "t": "Elaboracion de detalle de Cenefa Hithium",
+    "pct": 100
+  },
+  {
+    "s": "2026-11-06",
+    "e": "2026-11-06",
+    "w": "Sem. 2",
+    "m": "nov",
+    "proj": "OOCC",
+    "t": "Prueba de Cubicacion y parametrizacion T06",
+    "pct": 100
+  },
+  {
+    "s": "2026-11-09",
+    "e": "2026-11-10",
+    "w": "Sem. 3",
+    "m": "nov",
+    "proj": "OOCC",
+    "t": "Presentacion Tabique 06",
+    "pct": 100,
+    "f": "tabique_steel_frame_en_archi"
+  },
+  {
+    "s": "2026-11-11",
+    "e": "2026-11-13",
+    "w": "Sem. 3",
+    "m": "nov",
+    "proj": "OOCC",
+    "t": "Detalles OOCC Tabiques Grupo Roca",
+    "pct": 100
+  },
+  {
+    "s": "2026-11-16",
+    "e": "2026-11-16",
+    "w": "Sem. 4",
+    "m": "nov",
+    "proj": "Groovi",
+    "t": "Detalle Puerta Corredera Groovitech",
+    "pct": 100,
+    "f": "2259_groovy_tech_con_puerta_"
+  },
+  {
+    "s": "2026-11-17",
+    "e": "2026-11-17",
+    "w": "Sem. 4",
+    "m": "nov",
+    "proj": "Roca",
+    "t": "Vistra terreno Grupo Roca / Reunión",
+    "pct": 100
+  },
+  {
+    "s": "2026-11-18",
+    "e": "2026-11-18",
+    "w": "Sem. 4",
+    "m": "nov",
+    "proj": "Licitación",
+    "t": "Analisis de propuesta Clinica Alemana",
+    "pct": 100,
+    "f": "propuesta_tabiques_cenefas_p"
+  },
+  {
+    "s": "2026-11-19",
+    "e": "2026-11-19",
+    "w": "Sem. 4",
+    "m": "nov",
+    "proj": "Saesa",
+    "t": "Detalle Cenefas Saesa INC89",
+    "pct": 100,
+    "f": "2238_saesa_con_a29_4006_ref_"
+  },
+  {
+    "s": "2026-11-22",
+    "e": "2026-11-25",
+    "w": "Sem. 4",
+    "m": "nov",
+    "proj": "UDD",
+    "t": "Cubicación Tabiqueria UUDD",
+    "pct": 100
+  },
+  {
+    "s": "2026-11-26",
+    "e": "2026-11-27",
+    "w": "Sem. 5",
+    "m": "nov",
+    "proj": "UDD",
+    "t": "Detalles OOCC para UDD",
+    "pct": 100
+  },
+  {
+    "s": "2026-11-30",
+    "e": "2026-11-30",
+    "w": "Sem. 6",
+    "m": "nov",
+    "proj": "UDD",
+    "t": "Detalles OOCC para UDD",
+    "pct": 100
+  },
+  {
+    "s": "2026-12-01",
+    "e": "2026-12-02",
+    "w": "Sem. 1",
+    "m": "dic",
+    "proj": "Roca",
+    "t": "Detalle Cenefa Grupo roca",
+    "pct": 100
+  },
+  {
+    "s": "2026-12-03",
+    "e": "2026-12-04",
+    "w": "Sem. 1",
+    "m": "dic",
+    "proj": "C Alemana",
+    "t": "Cubicacion y valorizacion Clinica Alemana tabiques OOCC",
+    "pct": 100
+  },
+  {
+    "s": "2026-12-06",
+    "e": "2026-12-07",
+    "w": "Sem. 1",
+    "m": "dic",
+    "proj": "UDD",
+    "t": "Detalles OOCC para UDD",
+    "pct": 100
+  },
+  {
+    "s": "2026-12-09",
+    "e": "2026-12-09",
+    "w": "Sem. 2",
+    "m": "dic",
+    "proj": "Pullman",
+    "t": "Cubicacion y valorizacion Pullman tabiques OOCC",
+    "pct": 0,
+    "n": "Revisar fechas en planilla",
+    "pend": true
+  },
+  {
+    "s": "2026-12-11",
+    "e": "2026-12-11",
+    "w": "Sem. 2",
+    "m": "dic",
+    "proj": "Pullman",
+    "t": "Cubicacion y valorizacion Pullman tabiques OOCC",
+    "pct": 100
+  },
+  {
+    "s": "2026-12-13",
+    "e": "2026-12-14",
+    "w": "Sem. 2",
+    "m": "dic",
+    "proj": "G Group",
+    "t": "Cubicacion y valorizacion Gate Group tabiques OOCC",
+    "pct": 100
+  },
+  {
+    "s": "2026-12-15",
+    "e": "2026-12-15",
+    "w": "Sem. 3",
+    "m": "dic",
+    "proj": "Stantec",
+    "t": "Desarrollo de estructura Metalica Stantec previo",
+    "pct": 100,
+    "f": "2282_stantec_17_detalle_oocc"
+  },
+  {
+    "s": "2026-12-16",
+    "e": "2026-12-16",
+    "w": "Sem. 3",
+    "m": "dic",
+    "proj": "Tenpo",
+    "t": "Cubicacion y valorizacion Tenpo tabiques OOCC",
+    "pct": 100
+  },
+  {
+    "s": "2026-12-17",
+    "e": "2026-12-18",
+    "w": "Sem. 3",
+    "m": "dic",
+    "proj": "Stantec",
+    "t": "Rev Stantec estructura y definiciones",
+    "pct": 100
+  },
+  {
+    "s": "2026-12-20",
+    "e": "2026-12-20",
+    "w": "Sem. 3",
+    "m": "dic",
+    "proj": "OOCC",
+    "t": "Desarrollo de tabiqueria steel frame Pyton (prototipo)",
+    "pct": 100
+  },
+  {
+    "s": "2026-12-21",
+    "e": "2026-12-21",
+    "w": "Sem. 4",
+    "m": "dic",
+    "proj": "Stantec",
+    "t": "Desarrollo de estructura Metalica Stantec para calculo",
+    "pct": 100
+  },
+  {
+    "s": "2026-12-22",
+    "e": "2026-12-22",
+    "w": "Sem. 4",
+    "m": "dic",
+    "proj": "Stantec",
+    "t": "Visita a terreno stantec, definiciones de proyecto",
+    "pct": 100
+  },
+  {
+    "s": "2026-12-23",
+    "e": "2026-12-23",
+    "w": "Sem. 4",
+    "m": "dic",
+    "proj": "Stantec",
+    "t": "Estructura Stantec enviada a Calculista para $",
+    "pct": 100,
+    "f": "boceto_lamina_201_estructura"
+  },
+  {
+    "s": "2026-12-27",
+    "e": "2026-12-27",
+    "w": "Sem. 4",
+    "m": "dic",
+    "proj": "OOCC",
+    "t": "Desarrollo de tabiqueria steel frame Pyton (prototipo)",
+    "pct": 100
+  },
+  {
+    "s": "2026-12-28",
+    "e": "2026-12-28",
+    "w": "Sem. 5",
+    "m": "dic",
+    "proj": "OOCC",
+    "t": "Desarrollo de detalles para depto BIM OOCC template v2",
+    "pct": 100,
+    "f": "desarrollo_de_procesos_const"
+  },
+  {
+    "s": "2026-12-29",
+    "e": "2026-12-29",
+    "w": "Sem. 5",
+    "m": "dic",
+    "proj": "OOCC",
+    "t": "Revisión de detalles para depto BIM OOCC template v2",
+    "pct": 100
+  }
+];
+
+  function parts(s) { var a = s.split('-'); return {y:+a[0], m:+a[1], d:+a[2]}; }
+  function idx(s) { var p = parts(s); return (Date.UTC(p.y, p.m - 1, p.d) - START) / DAY; }
+  function fmt(s, e) {
+    var a = parts(s), b = parts(e);
+    if (s === e) return a.d + ' ' + ML[a.m - 1];
+    if (a.m === b.m) return a.d + '–' + b.d + ' ' + ML[a.m - 1];
+    return a.d + ' ' + ML[a.m - 1] + ' – ' + b.d + ' ' + ML[b.m - 1];
+  }
+  function pc(i) { return (i / DAYS * 100).toFixed(3) + '%'; }
+
+  var MON = [29, 60, 90], OCT1 = 29;
+  var lines = MON.map(function (i) { return '<i class="gl mon" style="left:' + pc(i) + '"></i>'; }).join('') +
+    '<i class="cut" style="left:' + pc(118) + '"></i>';
+
+  function rowHTML(r) {
+    var f = r.f ? F[r.f] : null;
+    var left = idx(r.s), width = idx(r.e) - idx(r.s) + 1;
+    var label = fmt(r.s, r.e);
+    var note = r.n ? '<div class="n' + (r.pend ? ' pend' : '') + '">' + r.n + '</div>' : '';
+    var chip = r.miss ? '<span class="chip">Falta desc.</span>' : '';
+    // Aquí se aplica la URL real al enlace
+    var file = f ? '<div class="file"><span class="tag ' + f.k + '">' + f.tag + '</span>' + (f.url ? '<a href="' + f.url + '" target="_blank">' + f.label + '</a>' : '<span title="sin enlace">' + f.label + '</span>') + '</div>' : '<span class="nofile">-</span>';
+    var barClass = r.pct === 0 ? ' warn' : (r.miss ? ' warn' : '');
+    return '<div class="row' + (r.miss ? ' miss' : '') + '">' +
+      '<div class="c-date"><div class="d">' + label + '</div><div class="w">' + r.w + '</div></div>' +
+      '<div class="c-proj"><span class="tag">' + r.proj + '</span></div>' +
+      '<div class="c-act"><div class="t">' + (r.miss ? '[' + r.t + ']' : r.t) + chip + '</div>' + note + '</div>' +
+      '<div class="c-tl">' + lines + '<i class="bar' + barClass + '" style="left:' + pc(left) + ';width:' + pc(width) + '"></i></div>' +
+      '<div class="c-pct"><span class="mini"><i style="width:' + r.pct + '%"></i></span><span class="pct">' + r.pct + '%</span></div>' +
+      '<div class="c-file">' + file + '</div>' +
+      '</div>';
+  }
+
+  var filters = { month: 'all', project: 'all' };
+
+  function applyFilters() {
+    var rows = R.filter(function(r) {
+      return (filters.month === 'all' || r.m === filters.month) && 
+             (filters.project === 'all' || r.proj === filters.project);
+    });
+    document.getElementById('rows').innerHTML = rows.map(rowHTML).join('');
+    document.getElementById('count').textContent = rows.length + ' de ' + R.length + ' actividades';
+  }
+
+  var total = R.length;
+  var avg = Math.round(R.reduce(function (a, r) { return a + r.pct; }, 0) / total);
+  var files = R.filter(function (r) { return !!r.f; }).length;
+  var links = R.filter(function (r) { return r.f && F[r.f].url; }).length;
+  var miss = R.filter(function (r) { return r.pct === 0; }).length;
+  
+  document.getElementById('stats').innerHTML =
+    '<div class="stat"><span class="n">' + total + '</span><span class="l">actividades</span></div>' +
+    '<div class="stat ok"><span class="n">' + avg + '%</span><span class="l">cumplimiento</span><span class="track"><i style="width:' + avg + '%"></i></span></div>' +
+    '<div class="stat"><span class="n">' + files + '</span><span class="l">archivos (' + links + ' con enlace)</span></div>' +
+    '<div class="stat warn"><span class="n">' + miss + '</span><span class="l">por revisar</span></div>';
+
+  document.getElementById('axis').innerHTML =
+    '<span class="mo" style="left:0">sep</span>' +
+    '<span class="mo" style="left:' + pc(29) + '">oct</span>' +
+    '<span class="mo" style="left:' + pc(60) + '">nov</span>' +
+    '<span class="mo" style="left:' + pc(90) + '">dic</span>';
+
+  document.querySelectorAll('.filter-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var type = this.getAttribute('data-filter');
+      var val = this.getAttribute('data-value');
+      document.querySelectorAll('[data-filter="' + type + '"]').forEach(function(b) {
+        b.classList.remove('active');
+      });
+      this.classList.add('active');
+      filters[type] = val;
+      applyFilters();
+    });
+  });
+
+  applyFilters();
+});
+</script>
+</body>
+</html>
