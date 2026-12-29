@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Avance Modelador BIM - Interhaus</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap">
 <style>
 :root{
 --bg:#E7EAEE;--surface:#EAEDF1;--screen:#E4E7EB;--ink:#3C4046;--ink-2:#5A6069;--muted:#9AA2AC;
 --line:rgba(160,170,182,.22);--brand:#EF8018;--brand-2:#F2A05A;--warn:#C9741F;
 --sh-d:rgba(157,167,180,.55);--sh-l:rgba(255,255,255,.95);
 --pdf:#C2622C;--xls:#4B7F5B;--cad:#5A6A9E;
---f-display:'Barlow Semi Condensed',sans-serif;--f-body:'Public Sans',sans-serif;--f-mono:'IBM Plex Mono',monospace;
+--f-display:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+--f-body:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+--f-mono:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;
 --r:22px;
 }
 @media (prefers-color-scheme:dark){:root{
@@ -21,7 +22,8 @@
 --pdf:#E09A62;--xls:#7FBF93;--cad:#95A4D8;
 color-scheme:dark}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;margin:0;padding:20px 0 48px;
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14.5px;line-height:1.5;margin:0;padding:20px 0 48px;
+ -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
 }
 @media (prefers-color-scheme:light){body{background-image:radial-gradient(120% 70% at 50% 0%,rgba(255,255,255,.55),transparent 60%)}}
 h1,h2,p{margin:0}
@@ -37,11 +39,11 @@ a{color:inherit;text-decoration:none}
 /* cabecera */
 .top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding:4px 6px}
 .header-left{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
-.logo-fallback{font-family:var(--f-display);font-size:24px;font-weight:700;color:var(--brand);letter-spacing:-.4px;
+.logo-fallback{font-family:var(--f-display);font-size:19px;font-weight:700;color:var(--brand);letter-spacing:-.03em;
  padding:6px 14px;border-radius:999px;background:var(--surface);
  box-shadow:5px 5px 11px var(--sh-d),-5px -5px 11px var(--sh-l)}
 .eyebrow{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-h1{font-family:var(--f-display);font-weight:600;font-size:30px;line-height:1.05;margin-top:5px;color:var(--ink)}
+h1{font-family:var(--f-display);font-weight:650;font-size:26px;line-height:1.1;letter-spacing:-.02em;margin-top:5px;color:var(--ink)}
 .meta{color:var(--muted);margin-top:5px;font-size:12.5px}
 .header-actions{display:flex;gap:10px;flex-wrap:wrap;width:100%}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 18px;border:0;border-radius:999px;
@@ -55,7 +57,7 @@ h1{font-family:var(--f-display);font-weight:600;font-size:30px;line-height:1.05;
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px}
 .stat{padding:16px 18px;display:flex;flex-direction:column;gap:5px;border-radius:18px;background:var(--surface);
  box-shadow:5px 5px 12px var(--sh-d),-5px -5px 12px var(--sh-l)}
-.stat .n{font-family:var(--f-display);font-weight:600;font-size:34px;line-height:1;color:var(--ink)}
+.stat .n{font-family:var(--f-display);font-weight:650;font-size:30px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
 .stat .l{color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.03em}
 .stat.ok .n{color:var(--brand)}
 .stat.warn .n{color:var(--warn)}
@@ -71,14 +73,14 @@ h1{font-family:var(--f-display);font-weight:600;font-size:30px;line-height:1.05;
  background-size:13px 13px}
 .screen-top{display:flex;justify-content:space-between;align-items:baseline;position:relative}
 .screen-top .k{font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.screen h2{font-family:var(--f-display);font-weight:600;font-size:26px;color:var(--ink);margin-top:6px;position:relative}
+.screen h2{font-family:var(--f-display);font-weight:650;font-size:22px;letter-spacing:-.02em;color:var(--ink);margin-top:6px;position:relative}
 .chart{position:relative;margin-top:10px;height:170px}
 .chart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .pt{position:absolute;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;
  background:var(--screen);border:2.2px solid var(--ink-2);box-sizing:border-box}
 .pt.on{background:var(--brand);border-color:var(--brand)}
-.vlab{position:absolute;transform:translate(-50%,-100%);font-family:var(--f-display);font-size:15px;
- font-weight:600;color:var(--ink);white-space:nowrap}
+.vlab{position:absolute;transform:translate(-50%,-100%);font-family:var(--f-display);font-size:13px;
+ font-weight:650;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
 .chart .ln{fill:none;stroke:var(--ink-2);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .chart .ln2{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:2 5;stroke-linecap:round;opacity:.75}
 .months{position:relative;height:28px;margin-top:10px}
@@ -89,7 +91,7 @@ h1{font-family:var(--f-display);font-weight:600;font-size:30px;line-height:1.05;
 
 /* filtros */
 .phead{display:flex;flex-direction:column;gap:14px;padding:18px}
-.phead h2{font-family:var(--f-display);font-weight:600;font-size:22px;color:var(--ink)}
+.phead h2{font-family:var(--f-display);font-weight:650;font-size:19px;letter-spacing:-.02em;color:var(--ink)}
 .phead .sub{font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-top:3px;letter-spacing:.05em}
 .filters-container{display:flex;flex-direction:column;gap:12px}
 .fgrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -115,20 +117,20 @@ h1{font-family:var(--f-display);font-weight:600;font-size:30px;line-height:1.05;
  box-shadow:4px 4px 10px var(--sh-d),-4px -4px 10px var(--sh-l)}
 .head{display:none}
 .c-date{display:flex;justify-content:space-between;align-items:center}
-.c-date .d{font-family:var(--f-mono);font-size:12px;font-weight:600;color:var(--ink)}
+.c-date .d{font-family:var(--f-mono);font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
 .c-date .w{font-family:var(--f-mono);font-size:10px;color:var(--muted);letter-spacing:.08em}
 .c-proj{display:flex;gap:8px;align-items:center}
 .c-proj .tag{font-family:var(--f-mono);font-size:9.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
  color:var(--muted);padding:5px 10px;border-radius:999px;background:var(--screen);
  box-shadow:inset 2px 2px 5px var(--sh-d),inset -2px -2px 5px var(--sh-l)}
-.c-act .t{font-weight:600;line-height:1.35;font-size:14px;color:var(--ink)}
+.c-act .t{font-weight:570;line-height:1.35;font-size:13.5px;letter-spacing:-.005em;color:var(--ink)}
 .c-act .n{font-size:11.5px;color:var(--muted);margin-top:5px}
 .c-act .n.pend{color:var(--warn);font-weight:600}
 .c-pct{display:flex;align-items:center;gap:9px;margin-top:3px}
 .mini{width:46px;height:7px;border-radius:999px;background:var(--screen);overflow:hidden;
  box-shadow:inset 2px 2px 4px var(--sh-d),inset -2px -2px 4px var(--sh-l)}
 .mini i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--brand-2),var(--brand))}
-.pct{font-family:var(--f-mono);font-size:11.5px;font-weight:600;color:var(--brand)}
+.pct{font-family:var(--f-mono);font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--brand)}
 .file{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .file .tag{font-family:var(--f-mono);font-size:9px;font-weight:700;letter-spacing:.08em;padding:4px 8px;border-radius:7px;
  background:var(--screen);box-shadow:inset 2px 2px 4px var(--sh-d),inset -2px -2px 4px var(--sh-l)}
@@ -149,7 +151,7 @@ h1{font-family:var(--f-display);font-weight:600;font-size:30px;line-height:1.05;
  body{padding:36px 0 56px}
  .wrap{padding:0 26px}
  .header-left{flex-direction:row;align-items:center;gap:20px}
- h1{font-size:36px}
+ h1{font-size:31px}
  .btn{width:auto}
  .header-actions{width:auto}
  .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
