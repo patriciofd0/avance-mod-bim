@@ -176,7 +176,7 @@ h1{font-family:var(--f-display);font-weight:650;font-size:26px;line-height:1.1;l
       <div>
         <p class="eyebrow">Planilla Tareas Modelador BIM</p>
         <h1>Avance Modelador BIM</h1>
-        <p class="meta">Elaborado por Patricio Farías. Datos al 29/12/2026.</p>
+        <p class="meta">Elaborado por Patricio Farías. Datos al 30/12/2026.</p>
       </div>
     </div>
     <div class="header-actions" style="display:flex;gap:10px;flex-wrap:wrap;width:100%;">
@@ -234,9 +234,9 @@ h1{font-family:var(--f-display);font-weight:650;font-size:26px;line-height:1.1;l
       </div>
     </div>
     <div class="legend">
-      <span>53 actividades · 2 sep – 29 dic 2026</span>
-      <span><i class="sw good"></i>21 con enlace</span>
-      <span><i class="sw cut"></i>1 por revisar</span>
+      <span>54 actividades · 2 sep – 30 dic 2026</span>
+      <span><i class="sw good"></i>22 con enlace</span>
+      <span><i class="sw cut"></i>1 en curso</span>
     </div>
     <div class="rows" id="rows"></div>
   </section>
@@ -245,13 +245,13 @@ h1{font-family:var(--f-display);font-weight:650;font-size:26px;line-height:1.1;l
     <div class="phead"><h2>Por completar</h2></div>
     <div class="pend-grid">
       <div class="pitem"><span class="k">Estado no mide avance</span><p>La columna Estado del Cronograma es =Fecha fin/Fecha inicio, así que da 100% en toda tarea registrada. El cumplimiento de arriba hay que leerlo como "actividades registradas y cerradas".</p></div>
-      <div class="pitem"><span class="k">Fila 46 con fechas invertidas</span><p>Cubicación y valorización Pullman: inicio 09-12-2026 y fin 10-11-2026. Es la única que queda bajo 100%.</p></div>
-      <div class="pitem"><span class="k">Archivos al día</span><p>Los 21 archivos nombrados en el Cronograma tienen su enlace a Drive cargado, incluidos los tres de diciembre.</p></div>
-      <div class="pitem"><span class="k">Semanas sin numerar</span><p>Desde la fila 37 la columna Semana viene vacía; acá se calcula desde la fecha de inicio.</p></div>
+      <div class="pitem"><span class="k">Fila 46 con fechas invertidas</span><p>Cubicación y valorización Pullman: inicio 09-12-2026 y fin 10-11-2026. Conviene corregir la fecha de término.</p></div>
+      <div class="pitem"><span class="k">Archivos al día</span><p>Los 22 archivos nombrados en el Cronograma tienen su enlace a Drive cargado.</p></div>
+      <div class="pitem"><span class="k">Detalles OOCC Stantec en curso</span><p>La actividad del 30 de diciembre va en 20%. Es la única abierta del período.</p></div>
     </div>
   </section>
 
-  <p class="foot">Fuente: pestaña Cronograma de la planilla Tareas Modelador BIM · 53 actividades, 2 sep – 29 dic 2026.</p>
+  <p class="foot">Fuente: pestaña Cronograma de la planilla Tareas Modelador BIM · 54 actividades, 2 sep – 30 dic 2026.</p>
 </div>
 
 <script>
@@ -368,6 +368,12 @@ document.addEventListener('DOMContentLoaded', function() {
     "tag": "PDF",
     "label": "2282-STANTEC 17°-detalle OOCC c...",
     "url": "https://drive.google.com/file/d/1AMpCAQuwIVL1D89LozdmeIVGvOl4hq87/view"
+  },
+  "resumen_canalizacion_electri": {
+    "k": "pdf",
+    "tag": "PDF",
+    "label": "Resumen_Canalizacion_Electrica...",
+    "url": "https://drive.google.com/file/d/1u0mL6lE2jRCpOcWnR9_IeEb_KINfBd5p/view?usp=sharing"
   },
   "resumen_gerencia_estructura_": {
     "k": "pdf",
@@ -766,9 +772,7 @@ document.addEventListener('DOMContentLoaded', function() {
     "m": "dic",
     "proj": "Pullman",
     "t": "Cubicacion y valorizacion Pullman tabiques OOCC",
-    "pct": 0,
-    "n": "Revisar fechas en planilla",
-    "pend": true
+    "pct": 100
   },
   {
     "s": "2026-12-11",
@@ -851,7 +855,7 @@ document.addEventListener('DOMContentLoaded', function() {
     "proj": "Stantec",
     "t": "Desarrollo de prototipo distribucion electrica en tabiqueria",
     "pct": 100,
-    "f": "resumen_gerencia_estructura_"
+    "f": "resumen_canalizacion_electri"
   },
   {
     "s": "2026-12-23",
@@ -870,7 +874,8 @@ document.addEventListener('DOMContentLoaded', function() {
     "m": "dic",
     "proj": "OOCC",
     "t": "Desarrollo de tabiqueria steel frame Pyton (prototipo)",
-    "pct": 100
+    "pct": 100,
+    "f": "resumen_gerencia_estructura_"
   },
   {
     "s": "2026-12-28",
@@ -890,6 +895,17 @@ document.addEventListener('DOMContentLoaded', function() {
     "proj": "OOCC",
     "t": "Revisión de detalles para depto BIM OOCC template v2",
     "pct": 100
+  },
+  {
+    "s": "2026-12-30",
+    "e": "2026-12-30",
+    "w": "Sem. 5",
+    "m": "dic",
+    "proj": "Stantec",
+    "t": "Detalles OOCC en Proyecto stantec",
+    "pct": 20,
+    "n": "En curso",
+    "pend": true
   }
 ];
 
@@ -979,13 +995,13 @@ document.addEventListener('DOMContentLoaded', function() {
   var avg = Math.round(R.reduce(function (a, r) { return a + r.pct; }, 0) / total);
   var files = R.filter(function (r) { return !!r.f; }).length;
   var links = R.filter(function (r) { return r.f && F[r.f].url; }).length;
-  var miss = R.filter(function (r) { return r.pct === 0; }).length;
+  var miss = R.filter(function (r) { return r.pct < 100; }).length;
   
   document.getElementById('stats').innerHTML =
     '<div class="stat"><span class="n">' + total + '</span><span class="l">actividades</span></div>' +
     '<div class="stat ok"><span class="n">' + avg + '%</span><span class="l">cumplimiento</span><span class="track"><i style="width:' + avg + '%"></i></span></div>' +
     '<div class="stat"><span class="n">' + files + '</span><span class="l">archivos (' + links + ' con enlace)</span></div>' +
-    '<div class="stat warn"><span class="n">' + miss + '</span><span class="l">por revisar</span></div>';
+    '<div class="stat warn"><span class="n">' + miss + '</span><span class="l">en curso</span></div>';
 
 
   document.querySelectorAll('.filter-btn').forEach(function(btn) {
